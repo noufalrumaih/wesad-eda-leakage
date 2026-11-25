@@ -1,0 +1,4 @@
+cond,n_windows,rmssd_orig_ms,rmssd_clean_ms,sdnn_orig_ms,sdnn_clean_ms,hrv_missing_pct,acc_sd_g
+Base,295,218.3,74.6,182.0,69.6,21.0,0.0283
+Fun,90,213.6,81.8,171.4,70.0,21.1,0.0113
+TSST,165,235.9,56.6,178.9,53.6,78.8,0.0432

@@ -1,0 +1,5 @@
+split,factor,n,mean,p,r
+LOSO,smote,15,3.0,0.012451171875,0.72
+LOSO,overlap,15,0.6,0.52447509765625,0.2
+random,smote,10,5.4,0.001953125,1.0
+random,overlap,10,2.6,0.00390625,0.96

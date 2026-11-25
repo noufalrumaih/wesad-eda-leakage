@@ -1,0 +1,4 @@
+subset,none,calib,gain
+(a) all evaluation windows,72.3,79.0,6.8
+(b) stress vs amusement only,70.6,77.5,7.0
+(c) 5-min gap before calibration,72.0,77.6,5.7

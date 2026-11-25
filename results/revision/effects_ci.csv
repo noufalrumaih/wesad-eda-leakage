@@ -1,0 +1,9 @@
+,,effect,lo,hi
+f1,split,13.0,5.4,20.5
+f1,smote,4.2,3.2,5.4
+f1,overlap,1.6,0.8,2.4
+f1,total,18.5,10.9,26.2
+acc,split,10.0,3.5,16.3
+acc,smote,2.2,0.2,4.1
+acc,overlap,1.4,0.7,2.2
+acc,total,13.3,6.1,20.9
