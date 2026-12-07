@@ -1,0 +1,28 @@
+﻿ov50 random 0 182s
+ov50 random 1 303s
+ov50 random 2 363s
+ov50 random 3 461s
+ov50 random 4 516s
+ov50 random 5 564s
+ov50 random 6 642s
+ov50 random 7 715s
+ov50 random 8 796s
+ov50 random 9 923s
+ov50 LOSO S10 1106s
+ov50 LOSO S11 1181s
+ov50 LOSO S13 1255s
+ov50 LOSO S14 1406s
+ov50 LOSO S15 1487s
+ov50 LOSO S16 1557s
+ov50 LOSO S17 1658s
+ov50 LOSO S2 1749s
+ov50 LOSO S3 1825s
+ov50 LOSO S4 1922s
+ov50 LOSO S5 2072s
+ov50 LOSO S6 2154s
+ov50 LOSO S7 2310s
+ov50 LOSO S8 2377s
+ov50 LOSO S9 2517s
+check against results_ov50.csv: 500 rows matched, max |f1 difference| = 1.55e-01
+WARNING: the re-run does not reproduce run.py exactly (library versions?). Compare test=real with test=all from this file, not with results_<ov>.csv.
+done 2517s

@@ -110,7 +110,7 @@ Per-fold files: overlap, split, prep (or norm), fold (seed or held-out participa
 param (tuned hyperparameters), n_test, acc, f1 (macro), bacc, rec_stress, auc
 (`*_prf.csv` files add prec_stress).
 
-## Additional analyses for the revision (reviewer questions)
+## Additional analyses
 
 Run from the same working folder as the other scripts, after `run.py`, `norm_run.py ov0 late` and
 `prep.py`. Outputs are in `results/revision/` (the two HRV window tables are in `data_derived/`).
@@ -150,7 +150,7 @@ Notes:
 ## Changes in v3 (design-audit version)
 
 - New `replay.py` (R1–R5) and `replay_r1b.py`, with output in `results/revision/replay_results_all.csv`.
-  They replay each audited design choice on the same data (Table 7 of the paper):
+  They replay each audited design choice on the same data (Table 6 of the paper):
   - R1/R1b: 0.25-s samples (EDA; EDA + TEMP + BVP) and 10-s windows; random split vs. LOSO vs. within-person split.
   - R2: per-participant min–max over the whole session under LOSO.
   - R3: forward feature selection scored on the LOSO test folds vs. nested selection.
@@ -172,3 +172,25 @@ Notes:
 - Replays are now Section 4.8 and Table 6 of the paper.
 - `results/revision/pooled_f1_p8.csv`: macro-F1 pooled over all windows under P8 with participant-bootstrap intervals (Table S3).
 - Figure 6 marks the assumed split (Al-Nafjan & Aldayel) and the five-class study (Almadhor).
+
+## Changes in v4 (December 2026)
+
+New scripts (outputs in `results/revision/`, logs in `logs/`):
+
+| Script | Output | What it does |
+| --- | --- | --- |
+| `realtest.py ov50`, `realtest.py ov0` | `results_ov*_realtest.csv` | P1, P2, P5 and P6 scored on all test windows (as `run.py`) and on real windows only. With SMOTE before the split, the test sets also contain synthetic windows. |
+| `prep_split.py ov50`, `prep_split.py ov0` | `results_ov*_prepsplit.csv` | pre-split scaling and pre-split SMOTE separately (scaler on all windows + SMOTE on train; SMOTE on all windows + scaler on train) |
+| `effects_revision.py` | `effects_revision.csv` | leakage effects as in the paper, with pooled LOSO metrics, on real test windows only, and with scaling and SMOTE separated; bootstrap CIs |
+| `ci_exploratory.py` | `ci_exploratory.csv` | participant-bootstrap CIs for the exploratory effects (calibration, temperature, heart rate) |
+| `replay_matched.py` | `replay_results_matched.csv` | replays on each study's own task: stress vs. baseline with a 1 s shift (Hosseini et al.), five classes (Almadhor et al.), four classes within person (Indikawati & Winiarti), 70:30 split with temperature ± ACC (Li & Liu), segment length and model picked on the test results vs. nested (Ali et al.) |
+| `fig6_compare.py` (updated) | `Figure6_comparison.png`, `Figure6_values.csv` | Figure 6 with all ten replayable studies; y-axis from 0 |
+
+`run_common.py` holds the functions from `run.py` that `realtest.py` and `prep_split.py` need.
+
+Main numbers:
+- `realtest.py`: the `test=all` rows reproduce `results_ov0.csv` exactly. For ov50, the F1, F3 and F4 rows are identical; the AE rows differ by up to 0.2 points on average, because the MLP autoencoder is not exactly repeatable between runs.
+- `effects_revision.csv`, pooled LOSO with real test windows: split +10.3 (95% CI 3.0–16.7), pre-split +1.7 (1.4–2.1), overlap +1.7 (1.0–2.5), total +13.4 (6.3–19.7). Pre-split scaling alone +0.1 (−0.0–0.2), SMOTE alone +1.7 (1.3–2.1).
+- `replay_results_matched.csv`: five classes 98.1% (design) vs. 34.3% (LOSO); four classes 97.3% vs. 35.4%; always predicting baseline gives 38.6%.
+
+Run times on two CPU cores: `realtest.py` 42 min (ov50) and 11 min (ov0), `prep_split.py` 33 and 18 min, `replay_matched.py` about 40 min.

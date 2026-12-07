@@ -1,0 +1,14 @@
+effect,estimate,ci_lo,ci_hi,n_participants
+"settled calibration vs none, F1 (4 classifiers)",9.3,2.5,16.4,15
+"settled calibration vs none, F2_cleanAE (4 classifiers)",14.6,5.9,25.0,15
+"settled calibration vs none, F3 (4 classifiers)",0.0,-4.5,4.3,15
+"settled calibration vs none, F4 (4 classifiers)",3.1,-0.1,6.6,15
+"settled calibration vs none, all 16 pipelines",6.8,2.3,11.6,15
+"session z-score vs none, F4",8.7,2.3,15.2,15
+"temperature F4+T vs F4, P8 (6 classifiers)",4.9,0.7,10.4,15
+"temperature F4+T vs F4, P8 (4 classifiers)",3.5,-0.7,8.2,15
+"calibration, F4, further analysis (6 classifiers)",4.1,0.0,8.6,15
+"calibration, F4+T, further analysis (6 classifiers)",-3.4,-8.8,1.0,15
+"heart rate F4 vs F3, P8 (4 classifiers)",5.5,-0.7,12.0,15
+"extended EDA F3 vs F1, P8",13.9,8.1,19.0,15
+"autoencoder F2 (clean) vs F1, P8",-6.0,-13.9,1.4,15

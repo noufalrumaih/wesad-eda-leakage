@@ -1,0 +1,54 @@
+﻿R6 windows 26407 stress 9381
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, LOSO', 'features': 'F1', 'clf': 'KNN', 'acc': 65.7, 'macro_f1': 58.7} 47s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO', 'features': 'F1', 'clf': 'KNN', 'acc': 84.4, 'macro_f1': 82.0} 49s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, LOSO', 'features': 'F1', 'clf': 'RF', 'acc': 65.3, 'macro_f1': 57.3} 134s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO', 'features': 'F1', 'clf': 'RF', 'acc': 83.7, 'macro_f1': 80.4} 232s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, LOSO', 'features': 'F1', 'clf': 'SVM', 'acc': 73.8, 'macro_f1': 67.5} 559s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO', 'features': 'F1', 'clf': 'SVM', 'acc': 84.5, 'macro_f1': 80.8} 746s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, LOSO', 'features': 'F4', 'clf': 'KNN', 'acc': 85.8, 'macro_f1': 84.3} 751s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO', 'features': 'F4', 'clf': 'KNN', 'acc': 92.5, 'macro_f1': 91.1} 756s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, LOSO', 'features': 'F4', 'clf': 'RF', 'acc': 85.2, 'macro_f1': 82.3} 876s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO', 'features': 'F4', 'clf': 'RF', 'acc': 93.1, 'macro_f1': 91.3} 1037s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, LOSO', 'features': 'F4', 'clf': 'SVM', 'acc': 85.1, 'macro_f1': 82.4} 1129s
+{'replay': 'R6', 'design': 'stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO', 'features': 'F4', 'clf': 'SVM', 'acc': 93.1, 'macro_f1': 91.7} 1152s
+R7 records 185832 classes 5 [71644, 41064, 23500, 24828, 24796]
+{'replay': 'R7', 'design': 'min-max + SMOTE on all records, random 75:25', 'features': 'samples EDA+TEMP+BVP+ACC, 5 classes', 'clf': 'KNN', 'acc': 98.1, 'macro_f1': 98.1} 1169s
+{'replay': 'R7', 'design': 'random 75:25 (scaling on training part, no SMOTE)', 'features': 'samples EDA+TEMP+BVP+ACC, 5 classes', 'clf': 'KNN', 'acc': 91.9, 'macro_f1': 91.4} 1174s
+{'replay': 'R7', 'design': 'LOSO', 'features': 'samples EDA+TEMP+BVP+ACC, 5 classes', 'clf': 'KNN', 'acc': 34.3, 'macro_f1': 22.8} 1197s
+R7b records 185832 classes 4 [71644, 41064, 23500, 49624]
+{'replay': 'R7b', 'design': 'within-person random 60:40', 'features': 'samples EDA+TEMP+BVP, 4 classes', 'clf': 'KNN', 'acc': 97.3, 'macro_f1': 96.8} 1202s
+{'replay': 'R7b', 'design': 'LOSO', 'features': 'samples EDA+TEMP+BVP, 4 classes', 'clf': 'KNN', 'acc': 35.4, 'macro_f1': 26.6} 1212s
+{'replay': 'R8', 'design': '60 s windows, random 70:30', 'features': 'F4+TEMP', 'clf': 'KNN', 'acc': 94.5, 'macro_f1': 93.5} 1214s
+{'replay': 'R8', 'design': '60 s windows, LOSO', 'features': 'F4+TEMP', 'clf': 'KNN', 'acc': 88.2, 'macro_f1': 85.0} 1214s
+{'replay': 'R8', 'design': '60 s windows, random 70:30', 'features': 'F4+TEMP', 'clf': 'RF', 'acc': 94.2, 'macro_f1': 93.0} 1223s
+{'replay': 'R8', 'design': '60 s windows, LOSO', 'features': 'F4+TEMP', 'clf': 'RF', 'acc': 90.8, 'macro_f1': 87.7} 1239s
+{'replay': 'R8', 'design': '60 s windows, random 70:30', 'features': 'F4+TEMP', 'clf': 'SVM', 'acc': 95.5, 'macro_f1': 94.5} 1240s
+{'replay': 'R8', 'design': '60 s windows, LOSO', 'features': 'F4+TEMP', 'clf': 'SVM', 'acc': 89.0, 'macro_f1': 85.4} 1240s
+{'replay': 'R8', 'design': '60 s windows, random 70:30', 'features': 'F4+TEMP+ACC', 'clf': 'KNN', 'acc': 94.7, 'macro_f1': 93.7} 1240s
+{'replay': 'R8', 'design': '60 s windows, LOSO', 'features': 'F4+TEMP+ACC', 'clf': 'KNN', 'acc': 88.4, 'macro_f1': 85.7} 1241s
+{'replay': 'R8', 'design': '60 s windows, random 70:30', 'features': 'F4+TEMP+ACC', 'clf': 'RF', 'acc': 94.2, 'macro_f1': 93.0} 1255s
+{'replay': 'R8', 'design': '60 s windows, LOSO', 'features': 'F4+TEMP+ACC', 'clf': 'RF', 'acc': 91.6, 'macro_f1': 88.6} 1272s
+{'replay': 'R8', 'design': '60 s windows, random 70:30', 'features': 'F4+TEMP+ACC', 'clf': 'SVM', 'acc': 95.9, 'macro_f1': 95.0} 1272s
+{'replay': 'R8', 'design': '60 s windows, LOSO', 'features': 'F4+TEMP+ACC', 'clf': 'SVM', 'acc': 92.4, 'macro_f1': 90.2} 1273s
+R9 segment 30 s: 1122 windows
+R9 segment 45 s: 729 windows
+R9 segment 60 s: 550 windows
+R9 segment 90 s: 360 windows
+{'replay': 'R9', 'design': 'segment length and model chosen on LOSO test results (90 s, KNN 9)', 'features': 'HR', 'clf': 'selected', 'acc': 88.9, 'macro_f1': 86.7} 1401s
+R9 nested S2 (90, ('KNN', 15))
+R9 nested S3 (90, ('KNN', 5))
+R9 nested S4 (90, ('KNN', 5))
+R9 nested S5 (90, ('SVM', 10))
+R9 nested S6 (90, ('SVM', 10))
+R9 nested S7 (90, ('KNN', 9))
+R9 nested S8 (90, ('KNN', 9))
+R9 nested S9 (90, ('KNN', 15))
+R9 nested S10 (90, ('SVM', 1))
+R9 nested S11 (90, ('KNN', 9))
+R9 nested S13 (90, ('KNN', 15))
+R9 nested S14 (90, ('KNN', 9))
+R9 nested S15 (90, ('KNN', 5))
+R9 nested S16 (90, ('KNN', 9))
+R9 nested S17 (90, ('SVM', 10))
+{'replay': 'R9', 'design': 'segment length and model chosen by nested LOSO', 'features': 'HR', 'clf': 'selected', 'acc': 87.8, 'macro_f1': 84.9} 2541s
+done 2541s

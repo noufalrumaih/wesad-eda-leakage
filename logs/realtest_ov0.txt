@@ -1,0 +1,27 @@
+﻿ov0 random 0 74s
+ov0 random 1 107s
+ov0 random 2 127s
+ov0 random 3 150s
+ov0 random 4 171s
+ov0 random 5 190s
+ov0 random 6 214s
+ov0 random 7 234s
+ov0 random 8 256s
+ov0 random 9 278s
+ov0 LOSO S10 301s
+ov0 LOSO S11 323s
+ov0 LOSO S13 344s
+ov0 LOSO S14 367s
+ov0 LOSO S15 396s
+ov0 LOSO S16 427s
+ov0 LOSO S17 455s
+ov0 LOSO S2 481s
+ov0 LOSO S3 503s
+ov0 LOSO S4 534s
+ov0 LOSO S5 567s
+ov0 LOSO S6 607s
+ov0 LOSO S7 630s
+ov0 LOSO S8 650s
+ov0 LOSO S9 673s
+check against results_ov0.csv: 500 rows matched, max |f1 difference| = 0.00e+00
+done 673s

@@ -1,0 +1,32 @@
+replay,design,features,clf,acc,macro_f1
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, LOSO",F1,KNN,65.7,58.7
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO",F1,KNN,84.4,82.0
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, LOSO",F1,RF,65.3,57.3
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO",F1,RF,83.7,80.4
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, LOSO",F1,SVM,73.8,67.5
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO",F1,SVM,84.5,80.8
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, LOSO",F4,KNN,85.8,84.3
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO",F4,KNN,92.5,91.1
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, LOSO",F4,RF,85.2,82.3
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO",F4,RF,93.1,91.3
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, LOSO",F4,SVM,85.1,82.4
+R6,"stress vs. baseline, 60 s windows shifted by 1 s, whole-session min-max incl. test participant, LOSO",F4,SVM,93.1,91.7
+R7,"min-max + SMOTE on all records, random 75:25","samples EDA+TEMP+BVP+ACC, 5 classes",KNN,98.1,98.1
+R7,"random 75:25 (scaling on training part, no SMOTE)","samples EDA+TEMP+BVP+ACC, 5 classes",KNN,91.9,91.4
+R7,LOSO,"samples EDA+TEMP+BVP+ACC, 5 classes",KNN,34.3,22.8
+R7b,within-person random 60:40,"samples EDA+TEMP+BVP, 4 classes",KNN,97.3,96.8
+R7b,LOSO,"samples EDA+TEMP+BVP, 4 classes",KNN,35.4,26.6
+R8,"60 s windows, random 70:30",F4+TEMP,KNN,94.5,93.5
+R8,"60 s windows, LOSO",F4+TEMP,KNN,88.2,85.0
+R8,"60 s windows, random 70:30",F4+TEMP,RF,94.2,93.0
+R8,"60 s windows, LOSO",F4+TEMP,RF,90.8,87.7
+R8,"60 s windows, random 70:30",F4+TEMP,SVM,95.5,94.5
+R8,"60 s windows, LOSO",F4+TEMP,SVM,89.0,85.4
+R8,"60 s windows, random 70:30",F4+TEMP+ACC,KNN,94.7,93.7
+R8,"60 s windows, LOSO",F4+TEMP+ACC,KNN,88.4,85.7
+R8,"60 s windows, random 70:30",F4+TEMP+ACC,RF,94.2,93.0
+R8,"60 s windows, LOSO",F4+TEMP+ACC,RF,91.6,88.6
+R8,"60 s windows, random 70:30",F4+TEMP+ACC,SVM,95.9,95.0
+R8,"60 s windows, LOSO",F4+TEMP+ACC,SVM,92.4,90.2
+R9,"segment length and model chosen on LOSO test results (90 s, KNN 9)",HR,selected,88.9,86.7
+R9,segment length and model chosen by nested LOSO,HR,selected,87.8,84.9
