@@ -1,4 +1,4 @@
-# Study protocol diagram.
+"""Study-protocol diagram (new Figure 1)."""
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -53,6 +53,6 @@ box(1, r4y, 98, r4h, 'out', '8', 'Outputs per held-out participant or seed', [
     'Accuracy, macro-F1, balanced accuracy, stress recall and precision, ROC AUC  ·  Wilcoxon signed-rank',
     'tests with Holm correction  ·  permutation importance (random forest)'])
 arrow(50, r3y, 50, r4y + r4h)
-ax.text(1, -0.6, '* Secondary analysis, run under P8 only.', fontsize=7, color=INK2, ha='left', va='bottom', style='italic')
-fig.savefig('fig0_protocol.png', dpi=300)
+ax.text(1, -0.6, '* Further analysis, run under P8 only.', fontsize=7, color=INK2, ha='left', va='bottom', style='italic')
+fig.savefig('fig0_protocol.png', dpi=600)
 print('ok')

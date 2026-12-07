@@ -1,0 +1,17 @@
+replay,design,features,clf,acc,macro_f1
+ref,clean LOSO (P8),F1,SVM,71.0,55.7
+ref,clean LOSO (P8),F4,SVM,87.3,83.8
+R1,"10-s windows, random 80:20",F1,SVM,80.6,75.8
+R1,"10-s windows, LOSO",F1,SVM,75.5,66.6
+R2,"per-participant min-max (whole session), LOSO",F1,SVM,89.5,86.1
+R2,"per-participant min-max (whole session), LOSO",F4,SVM,94.4,92.4
+R4,"stress vs. baseline only, LOSO",F1,SVM,73.1,65.6
+R4,"stress vs. baseline only, LOSO",F4,SVM,85.3,82.9
+R5,"within-person, random 80:20 per participant",F1,SVM,94.6,92.4
+R5,"within-person, random 80:20 per participant",F4,SVM,97.6,96.7
+R3,forward selection on test folds (4 features),F4,SVM,89.3,85.6
+R3,"nested forward selection, LOSO",F4,SVM,85.7,81.2
+R1,"single 0.25-s samples, LOSO",EDA value,RF,62.1,53.8
+R1b,"samples EDA+TEMP+BVP, random 80:20",EDA+TEMP+BVP samples,RF,99.0,98.8
+R1b,"samples EDA+TEMP+BVP, LOSO",EDA+TEMP+BVP samples,RF,66.7,61.6
+R1b,"samples EDA+TEMP+BVP, within-person random 60:40",EDA+TEMP+BVP samples,RF,100.0,100.0

@@ -1,0 +1,29 @@
+replay,design,features,clf,acc,macro_f1
+ref,clean LOSO (P8),F1,KNN,70.1,60.5
+ref,clean LOSO (P8),F1,RF,69.4,60.1
+ref,clean LOSO (P8),F4,KNN,88.8,86.1
+ref,clean LOSO (P8),F4,RF,86.8,83.0
+R2,"per-participant min-max (whole session), LOSO",F1,KNN,87.9,84.5
+R2,"per-participant min-max (whole session), LOSO",F1,RF,87.6,83.6
+R2,"per-participant min-max (whole session), LOSO",F4,KNN,93.2,90.7
+R2,"per-participant min-max (whole session), LOSO",F4,RF,93.3,90.4
+R4,"stress vs. baseline only, LOSO",F1,KNN,70.3,65.1
+R4,"stress vs. baseline only, LOSO",F1,RF,67.1,59.9
+R4,"stress vs. baseline only, LOSO",F4,KNN,86.4,84.8
+R4,"stress vs. baseline only, LOSO",F4,RF,85.6,83.1
+R5,"within-person, random 80:20 per participant",F1,KNN,95.0,93.3
+R5,"within-person, random 80:20 per participant",F1,RF,94.7,92.8
+R5,"within-person, random 80:20 per participant",F4,KNN,96.7,95.4
+R5,"within-person, random 80:20 per participant",F4,RF,97.7,96.9
+R3,forward selection on test folds (8 features),F4,KNN,91.5,89.8
+R3,"nested forward selection, LOSO",F4,KNN,87.8,85.1
+R1b,"samples EDA+TEMP+BVP, random 80:20",EDA+TEMP+BVP samples,KNN,98.0,97.6
+R1b,"samples EDA+TEMP+BVP, LOSO",EDA+TEMP+BVP samples,KNN,59.3,53.3
+R1b,"samples EDA+TEMP+BVP, within-person random 60:40",EDA+TEMP+BVP samples,KNN,99.8,99.8
+R1,"single 0.25-s samples, random 80:20",EDA value,KNN,78.5,74.2
+R1,"single 0.25-s samples, LOSO",EDA value,KNN,60.9,51.7
+R1,"single 0.25-s samples, random 80:20",EDA value,RF,75.8,71.2
+R1,"10-s windows, random 80:20",F1,KNN,84.3,81.6
+R1,"10-s windows, LOSO",F1,KNN,69.6,62.3
+R1,"10-s windows, random 80:20",F1,RF,84.4,81.6
+R1,"10-s windows, LOSO",F1,RF,69.6,61.4

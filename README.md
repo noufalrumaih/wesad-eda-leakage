@@ -1,15 +1,22 @@
-# WESAD wrist-EDA stress detection – leakage-controlled re-evaluation
+# Why do wrist-EDA stress detectors report such high accuracy on WESAD?
 
-Code, derived data and results for the manuscript "Quantifying Data Leakage and Personalization in Wrist-EDA Stress Detection: A Subject-Independent
-Re-Evaluation on WESAD" (N. AlRomaih, King Saud University).
-The study re-evaluates the pipeline of Al-Nafjan & Aldayel (2024), Appl. Sci. 14(23), 10788.
+Code, derived data and results for the manuscript "Why Do Wrist-EDA Stress Detectors Report Such
+High Accuracy on WESAD? A Design Audit and Leakage-Controlled Re-Evaluation" (N. AlRomaih, King Saud
+University).
+
+The study audits the evaluation designs of WESAD studies that report high accuracy with wrist
+signals or EDA (`results/design_audit_notes.md`). It then measures each audited design choice
+under controlled conditions:
+- a 2×2×2 leakage ablation built on one reference pipeline, based on Al-Nafjan & Aldayel (2024),
+  Appl. Sci. 14(23), 10788;
+- replays of the remaining design choices on the same data.
 
 ## Folders
 
 - `code/` – all scripts (Python)
 - `data_derived/` – clock offsets, window tables and raw EDA windows produced by the scripts
 - `results/` – per-fold results and summary/statistics tables
-- `figures/` – the five figures of the manuscript (file names follow the figure numbers)
+- `figures/` – the six figures of the manuscript (file names follow the figure numbers)
 - `figure_data/WESAD_figure_data.xlsx` – the numbers behind Figures 2–5 with grayscale Excel charts
 - `logs/` – run logs
 
@@ -74,6 +81,7 @@ Run times on two CPU cores: `run.py` about 11 min (ov0) and 17 min (ov50), `norm
 | 3 Accuracy, recall, precision, macro-F1 (bars + data table) | `fig_prf.py` | `Figure3_accuracy_recall_precision.png` |
 | 4 Per-participant macro-F1 | `fig23_update.py` (`fig2_subjects.png`) | `Figure4_participants.png` |
 | 5 Normalization | `fig23_update.py` (`fig3_normalization.png`) | `Figure5_normalization.png` |
+| 6 Reported vs. replayed vs. held-out accuracy | `fig6_compare.py` | `Figure6_comparison.png` |
 
 ## Notes and deviations from the original pipeline
 
@@ -116,7 +124,7 @@ Run from the same working folder as the other scripts, after `run.py`, `norm_run
 | Labels vs the official `SX.pkl` labels | `label_check.py` (also reads `SX.pkl` and `SX_respiban.txt`) | `label_check_subjects.csv`, `label_check_windows.csv` | alignment within 0.21 s; official labels 10 s shorter at each end; 491 of 550 ov0 windows (1,001 of 1,077 ov50) fully inside the official labels |
 | P8 without windows that reach beyond the official labels | `boundary_sens.py` (after `label_check.py`) | `boundary_sens.csv` | macro-F1 change −1.1 to +6.0 points (F4: −0.6 to +3.0); ranking F4 > F3 > F1 unchanged |
 | Pooled precision/recall, zero-prediction cases, oracle threshold | `thresh_pooled.py` | `thresh_pooled.csv` | F4 pooled recall 81.8–87.9%, precision 70.1–77.1%; 1 of 60 zero-prediction cases; oracle macro-F1 93.2% (F4), 78.9% (F1), 86.6% (F3) |
-| PyTorch LeakyReLU/sigmoid autoencoder sensitivity check | `ae_pytorch_check.py` (requires `torch`) | `torch_ae_P1_results.csv`, `torch_ae_P8_results.csv` | reconstruction R² 0.997 (ov50) / 0.994 (ov0 train folds); P8 macro-F1 53.0% (KNN), 54.6% (RF), 62.1% (SVM), 62.3% (LR) |
+| PyTorch LeakyReLU/sigmoid autoencoder sensitivity check | `ae_pytorch_check.py` (requires `torch`) | `torch_ae_P1_results.csv`, `torch_ae_P8_results.csv` | reconstruction R² 0.997 (ov50) / 0.994 (ov0 train folds); P8 macro-F1 52.5% (KNN), 56.0% (RF), 59.6% (SVM), 59.4% (LR); P1 macro-F1 74.0–79.3% (below statistical features for KNN, RF, SVM) |
 | Non-stress false-positive rate (Base vs Fun) | `fpr_by_condition.py` | `fpr_base_vs_fun_p8.csv`, `fpr_base_vs_fun_calib.csv` | P8 FPR: F1 22.7/25.0%, F2 31.2/38.1%, F3 14.8/17.8%, F4 15.3/8.3% (Base/Fun); settled calibration on F4: Base 15.2 → 8.9%, Fun 7.8 → 10.6% |
 | Motion-residualized F4 check (`acc_sd`) | `motion_residualize.py` | `motion_residualized_f4.csv` | P8 mean macro-F1 82.8% (AUC 0.93) vs 83.9% (AUC 0.96) raw; SVM 85.5%, RF 85.4%, KNN 84.2%, LR 76.3% |
 
@@ -138,4 +146,29 @@ Notes:
 - `hrv_clean.py`: default data folder is now `WESAD` like the other scripts.
 - New `label_check.py` and `boundary_sens.py` with their outputs in `results/revision/`.
 - The description of the clock alignment above now matches `sync_all.py`.
-"# wesad-eda-leakage" 
+
+## Changes in v3 (design-audit version)
+
+- New `replay.py` (R1–R5) and `replay_r1b.py`, with output in `results/revision/replay_results_all.csv`.
+  They replay each audited design choice on the same data (Table 7 of the paper):
+  - R1/R1b: 0.25-s samples (EDA; EDA + TEMP + BVP) and 10-s windows; random split vs. LOSO vs. within-person split.
+  - R2: per-participant min–max over the whole session under LOSO.
+  - R3: forward feature selection scored on the LOSO test folds vs. nested selection.
+  - R4: stress vs. baseline only.
+  - R5: within-person random 80:20 split of 60-s windows.
+  - KNN (k = 5), RF (300 trees) and SVM (RBF, C = 1) without tuning (Table S2); `replay_eren.py` adds the
+    1 s-shift replay of Eren & Navruz (2022) with KNN and a five-hidden-layer network. Reference: the same records, features and
+    classifier under LOSO with training-only scaling.
+- New `replay_clf.py` (Table S2): repeats the replays with SVM (RBF, C = 1) and fills the RF cells, output in
+  `results/revision/replay_results_clf.csv`. Every leaky design raised accuracy for KNN, RF and SVM (3.6–40.5 points);
+  removing amusement changed it by −2.4 to +2.1 points.
+- New `fig6_compare.py` (Figure 6): accuracy reported by each audited study, our replay of its
+  design, and the same data with the test participant held out (values in Supplementary Table S1).
+- New `results/design_audit_notes.md`: coding notes for the audited studies (Table 1 of the paper).
+
+## v3 update (29 Nov 2026)
+- The temperature, EDA spectral and HGB/MLP analyses are presented in the paper as a "further analysis" (Section 4.9,
+  Table 7) that checks whether additional wrist signals or classifiers would change the conclusions (`ext_*`).
+- Replays are now Section 4.8 and Table 6 of the paper.
+- `results/revision/pooled_f1_p8.csv`: macro-F1 pooled over all windows under P8 with participant-bootstrap intervals (Table S3).
+- Figure 6 marks the assumed split (Al-Nafjan & Aldayel) and the five-class study (Almadhor).

@@ -1,0 +1,5 @@
+replay,design,features,clf,acc,macro_f1
+Eren,"60 s windows, 1 s shift, random 80:20",F4,NN,100.0,100.0
+Eren,"60 s windows, 1 s shift, LOSO",F4,NN,86.7,85.0
+Eren,"60 s windows, 1 s shift, random 80:20",F4,KNN,100.0,100.0
+Eren,"60 s windows, 1 s shift, LOSO",F4,KNN,85.8,84.3
