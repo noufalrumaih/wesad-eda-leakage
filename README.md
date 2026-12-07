@@ -1,8 +1,8 @@
-# Why do wrist-EDA stress detectors report such high accuracy on WESAD?
+# How evaluation design inflates the accuracy of wrist-based stress detection
 
-Code, derived data and results for the manuscript "Why Do Wrist-EDA Stress Detectors Report Such
-High Accuracy on WESAD? A Design Audit and Leakage-Controlled Re-Evaluation" (N. AlRomaih, King Saud
-University).
+Code, derived data and results for the manuscript "How Evaluation Design Inflates the Accuracy of
+Wrist-Based Stress Detection: An Audit and Leakage-Controlled Re-Evaluation on WESAD" (N. AlRomaih,
+King Saud University).
 
 The study audits the evaluation designs of WESAD studies that report high accuracy with wrist
 signals or EDA (`results/design_audit_notes.md`). It then measures each audited design choice
