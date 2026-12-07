@@ -1,7 +1,7 @@
-# How evaluation design inflates the accuracy of wrist-based stress detection
+# Rethinking wrist-based stress detection on WESAD
 
-Code, derived data and results for the manuscript "How Evaluation Design Inflates the Accuracy of
-Wrist-Based Stress Detection: An Audit and Leakage-Controlled Re-Evaluation on WESAD" (N. AlRomaih,
+Code, derived data and results for the manuscript "Rethinking Wrist-Based Stress Detection on
+WESAD: Evaluation Design, Feature Choice and Personal Calibration" (N. AlRomaih,
 King Saud University).
 
 The study audits the evaluation designs of WESAD studies that report high accuracy with wrist
