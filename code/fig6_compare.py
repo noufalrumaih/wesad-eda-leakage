@@ -2,7 +2,8 @@
 records and task with the test participant held out (LOSO). Untuned KNN except Eren & Navruz
 (five-layer network) and Ali et al. (model picked from a grid; held out = nested selection);
 Al-Nafjan & Aldayel = P1 (tuned KNN). Values from replay_results_all/eren/matched.csv and
-summary.csv. Output: Figure6_comparison.png, Figure6_values.csv (Table S1)."""
+summary.csv. Birkenmaier et al. used chest EDA and are left out, because their
+design cannot be replayed with wrist data. Output: Figure6_comparison.png, Figure6_values.csv (Table S1)."""
 import os
 import numpy as np
 import pandas as pd
@@ -55,7 +56,6 @@ rows = [  # label, reported, replay, held out
      val('R9', 'segment length and model chosen by nested', 'HR', 'selected')),
     ('Eren &\nNavruz\n2022', 96.3, val('Eren', '60 s windows, 1 s shift, random', 'F4', 'NN'),
      val('Eren', '60 s windows, 1 s shift, LOSO', 'F4', 'NN')),
-    ('Birkenmaier\n2026\n(chest)', 98.6, np.nan, np.nan),
 ]
 studies = [r[0] for r in rows]
 rep, our, held = (np.array([r[i] for r in rows], float) for i in (1, 2, 3))
@@ -72,7 +72,6 @@ for dx, v, fc, hatch, lab in [(-w, rep, '#000000', '', 'Reported in the study'),
         if not np.isnan(vi):
             ax.text(xi, vi + 0.8, f'{vi:.1f}', ha='center', va='bottom', fontsize=5.6, rotation=90, color=INK)
 ax.text(x[0] + 0, 1, 'n/a', ha='center', va='bottom', fontsize=6, color=INK2)
-ax.text(x[-1] + w / 2, 1, 'not\nreplayable', ha='center', va='bottom', fontsize=6, color=INK2)
 ax.set_xticks(x); ax.set_xticklabels(studies, fontsize=6.6, color=INK2)
 ax.set_ylabel('Accuracy (%)'); ax.set_ylim(0, 112); ax.set_yticks(range(0, 101, 20))
 ax.yaxis.grid(True, color=GRID, lw=0.8); ax.set_axisbelow(True)
